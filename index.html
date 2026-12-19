@@ -360,6 +360,68 @@
     </div>
   </div>
 
+  <!-- Scoreboard Pop-up Modal -->
+  <div id="scoreboardModal" class="hidden fixed inset-0 z-50 bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-0">
+    <div class="bg-slate-900 text-white w-full h-[100dvh] overflow-hidden flex flex-col">
+      <!-- Header -->
+      <div class="px-5 sm:px-8 py-4 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-3">
+          <span class="w-3.5 h-3.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <h3 id="sbCourtTitle" class="font-bold text-lg sm:text-2xl">คอร์ท 1 • Scoreboard</h3>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="sbTimer" class="text-sm sm:text-lg font-mono font-bold text-emerald-300 bg-slate-900/80 px-3.5 py-1.5 rounded-xl border border-slate-700">⏱ 00:00</span>
+          <button type="button" onclick="closeScoreboardModal()" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-700 hover:bg-slate-600 text-slate-200 text-lg flex items-center justify-center transition" title="ย่อหน้าต่างกลับไปดูทุกคอร์ท">✕</button>
+        </div>
+      </div>
+
+      <!-- Scoreboard Body -->
+      <div class="flex-1 min-h-0 p-4 sm:p-6 md:p-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8 relative">
+        <!-- Team A -->
+        <div class="bg-gradient-to-b from-emerald-800/90 to-emerald-950/90 border border-emerald-500/40 rounded-3xl p-5 sm:p-7 md:p-8 flex flex-col items-center justify-between gap-4 min-h-0">
+          <div class="text-center w-full shrink-0">
+            <div class="text-sm sm:text-base font-semibold uppercase tracking-wider text-emerald-300 mb-2">ฝั่ง A</div>
+            <div id="sbTeamANames" class="font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white leading-snug break-words">–</div>
+          </div>
+          <div id="sbScoreA" class="flex-1 flex items-center justify-center text-[5.5rem] sm:text-[8.5rem] md:text-[11rem] lg:text-[13rem] font-black font-mono tabular-nums leading-none text-white drop-shadow select-none">0</div>
+          <div class="flex items-center gap-3 sm:gap-4 w-full shrink-0">
+            <button type="button" onclick="adjustScore('A', -1)" class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl bg-slate-900/60 hover:bg-slate-900/80 active:scale-95 text-white font-bold text-3xl sm:text-4xl transition border border-emerald-400/20">−</button>
+            <button type="button" onclick="adjustScore('A', 1)" class="flex-1 h-16 sm:h-20 md:h-24 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-black text-3xl sm:text-4xl md:text-5xl shadow-lg transition">+1</button>
+          </div>
+        </div>
+
+        <!-- VS Divider Badge (Desktop / iPad) -->
+        <div class="hidden sm:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 md:w-16 md:h-16 rounded-full bg-slate-900 border-2 border-slate-600 items-center justify-center text-sm md:text-base font-black text-slate-200 shadow-xl pointer-events-none">
+          VS
+        </div>
+
+        <!-- Team B -->
+        <div class="bg-gradient-to-b from-blue-800/90 to-blue-950/90 border border-blue-500/40 rounded-3xl p-5 sm:p-7 md:p-8 flex flex-col items-center justify-between gap-4 min-h-0">
+          <div class="text-center w-full shrink-0">
+            <div class="text-sm sm:text-base font-semibold uppercase tracking-wider text-blue-300 mb-2">ฝั่ง B</div>
+            <div id="sbTeamBNames" class="font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white leading-snug break-words">–</div>
+          </div>
+          <div id="sbScoreB" class="flex-1 flex items-center justify-center text-[5.5rem] sm:text-[8.5rem] md:text-[11rem] lg:text-[13rem] font-black font-mono tabular-nums leading-none text-white drop-shadow select-none">0</div>
+          <div class="flex items-center gap-3 sm:gap-4 w-full shrink-0">
+            <button type="button" onclick="adjustScore('B', -1)" class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl bg-slate-900/60 hover:bg-slate-900/80 active:scale-95 text-white font-bold text-3xl sm:text-4xl transition border border-blue-400/20">−</button>
+            <button type="button" onclick="adjustScore('B', 1)" class="flex-1 h-16 sm:h-20 md:h-24 rounded-2xl bg-blue-500 hover:bg-blue-400 active:scale-95 text-slate-950 font-black text-3xl sm:text-4xl md:text-5xl shadow-lg transition">+1</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Centered Finish Match Button Below Both Scores -->
+      <div class="px-5 pb-5 sm:pb-6 pt-1 flex flex-col items-center gap-2 shrink-0">
+        <button type="button" onclick="finishMatchFromScoreboard()" class="w-full sm:w-auto sm:min-w-[300px] py-4 px-10 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-lg sm:text-xl shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2.5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span>จบการแข่งขัน</span>
+        </button>
+        <button type="button" onclick="closeScoreboardModal()" class="text-xs sm:text-sm text-slate-400 hover:text-slate-200 transition">
+          ปิดหน้าต่างนี้ชั่วคราว (เกมยังนับเวลาและคะแนนต่อ)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-lg text-sm font-medium flex items-center gap-2 whitespace-nowrap max-w-[92vw]">
     <span id="toastIcon">✅</span>
@@ -405,6 +467,7 @@
 
     let timerInterval = null;
     let toastTimeout = null;
+    let activeScoreboardCourtId = null;
 
     // =========================================================================
     // Initialization & Persistence
@@ -549,9 +612,34 @@
         return false;
       }
 
-      const sorted = getSortedQueue(available);
-      // Take top 4 strictly to guarantee fair play counts
-      const selectedFour = sorted.slice(0, 4);
+      // Pick 4 players fairly: prioritize lowest effective games,
+      // and randomly shuffle within the same game-count tier so the first draw
+      // (and reshuffles) are truly random instead of following list order.
+      const tierMap = new Map();
+      for (const p of available) {
+        const g = effectiveGames(p);
+        if (!tierMap.has(g)) tierMap.set(g, []);
+        tierMap.get(g).push(p);
+      }
+      const sortedTiers = [...tierMap.keys()].sort((a, b) => a - b);
+      const selectedFour = [];
+      for (const tier of sortedTiers) {
+        const group = tierMap.get(tier);
+        // Fisher-Yates shuffle within the tier
+        for (let i = group.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [group[i], group[j]] = [group[j], group[i]];
+        }
+        for (const p of group) {
+          if (selectedFour.length < 4) {
+            selectedFour.push(p);
+          } else {
+            break;
+          }
+        }
+        if (selectedFour.length >= 4) break;
+      }
+
       const best = pickBestSplit(selectedFour);
 
       // Update player status to playing
@@ -560,6 +648,8 @@
       court.match = {
         teamA: best.teamA.map(p => p.id),
         teamB: best.teamB.map(p => p.id),
+        scoreA: 0,
+        scoreB: 0,
         startedAt: Date.now(),
       };
 
@@ -595,7 +685,7 @@
       const court = state.courts.find(c => c.id === courtId);
       if (!court || !court.match) return;
 
-      const { teamA, teamB, startedAt } = court.match;
+      const { teamA, teamB, startedAt, scoreA = 0, scoreB = 0 } = court.match;
       const now = Date.now();
       const durationSec = Math.floor((now - startedAt) / 1000);
 
@@ -639,14 +729,73 @@
         courtId: court.id,
         teamA: teamASnap,
         teamB: teamBSnap,
+        scoreA,
+        scoreB,
         finishedAt: now,
         durationSec,
       });
 
       court.match = null;
+      if (activeScoreboardCourtId === courtId) {
+        closeScoreboardModal();
+      }
       saveState();
       renderAll();
       showToast(`จบเกมคอร์ท ${court.id} เรียบร้อย! (+1 เกมทุกคน)`, '🎉');
+    }
+
+    function openScoreboardModal(courtId) {
+      const court = state.courts.find(c => c.id === courtId);
+      if (!court || !court.match) return;
+      activeScoreboardCourtId = courtId;
+      if (typeof court.match.scoreA !== 'number') court.match.scoreA = 0;
+      if (typeof court.match.scoreB !== 'number') court.match.scoreB = 0;
+      renderScoreboardModal();
+      document.getElementById('scoreboardModal').classList.remove('hidden');
+    }
+
+    function closeScoreboardModal() {
+      activeScoreboardCourtId = null;
+      document.getElementById('scoreboardModal').classList.add('hidden');
+    }
+
+    function renderScoreboardModal() {
+      if (activeScoreboardCourtId === null) return;
+      const court = state.courts.find(c => c.id === activeScoreboardCourtId);
+      if (!court || !court.match) {
+        closeScoreboardModal();
+        return;
+      }
+
+      const teamA = court.match.teamA.map(getPlayerById).filter(Boolean);
+      const teamB = court.match.teamB.map(getPlayerById).filter(Boolean);
+
+      document.getElementById('sbCourtTitle').textContent = `คอร์ท ${court.id} • Scoreboard`;
+      document.getElementById('sbTeamANames').innerHTML = teamA.map(p => escapeHtml(p.name)).join(' <span class="text-emerald-300/70 font-normal">&</span> ');
+      document.getElementById('sbTeamBNames').innerHTML = teamB.map(p => escapeHtml(p.name)).join(' <span class="text-blue-300/70 font-normal">&</span> ');
+      document.getElementById('sbScoreA').textContent = court.match.scoreA || 0;
+      document.getElementById('sbScoreB').textContent = court.match.scoreB || 0;
+      document.getElementById('sbTimer').textContent = '⏱ ' + formatDuration(Date.now() - court.match.startedAt);
+    }
+
+    function adjustScore(side, delta) {
+      if (activeScoreboardCourtId === null) return;
+      const court = state.courts.find(c => c.id === activeScoreboardCourtId);
+      if (!court || !court.match) return;
+      if (side === 'A') {
+        court.match.scoreA = Math.max(0, (court.match.scoreA || 0) + delta);
+      } else {
+        court.match.scoreB = Math.max(0, (court.match.scoreB || 0) + delta);
+      }
+      saveState();
+      renderScoreboardModal();
+      renderCourts();
+    }
+
+    function finishMatchFromScoreboard() {
+      if (activeScoreboardCourtId === null) return;
+      const id = activeScoreboardCourtId;
+      finishMatch(id);
     }
 
     function clearCourt(courtId) {
@@ -962,6 +1111,9 @@
             <!-- Court Actions -->
             <div class="p-3 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
+                <button onclick="openScoreboardModal(${court.id})" title="เริ่มเกมและเปิดหน้าต่างนับคะแนน" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition active:scale-95">
+                  ▶️ เริ่มเกม${(court.match.scoreA || court.match.scoreB) ? ` (${court.match.scoreA || 0}-${court.match.scoreB || 0})` : ''}
+                </button>
                 <button onclick="shuffleWithinCourt(${court.id})" title="สลับฝั่งผู้เล่น 4 คนนี้" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
                   🔄 สลับฝั่ง
                 </button>
@@ -1068,7 +1220,7 @@
               <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">คอร์ท ${h.courtId}</span>
               <div class="flex items-center gap-2 flex-wrap">
                 ${renderTeamNames(h.teamA)}
-                <span class="text-xs font-bold text-slate-400 px-1">VS</span>
+                <span class="text-xs font-bold ${typeof h.scoreA === 'number' ? 'bg-slate-200 text-slate-800 px-2 py-0.5 rounded-md font-mono' : 'text-slate-400 px-1'}">${typeof h.scoreA === 'number' ? `${h.scoreA} – ${h.scoreB}` : 'VS'}</span>
                 ${renderTeamNames(h.teamB)}
               </div>
             </div>
@@ -1125,6 +1277,12 @@
           el.textContent = '⏱ ' + formatDuration(Date.now() - startedAt);
         }
       });
+      if (activeScoreboardCourtId !== null) {
+        const court = state.courts.find(c => c.id === activeScoreboardCourtId);
+        if (court && court.match) {
+          document.getElementById('sbTimer').textContent = '⏱ ' + formatDuration(Date.now() - court.match.startedAt);
+        }
+      }
     }
 
     // =========================================================================
