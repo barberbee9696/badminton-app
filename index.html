@@ -9,21 +9,13 @@
   <!-- Google Fonts: Noto Sans Thai -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             sans: ['"Noto Sans Thai"', 'sans-serif'],
-          },
-          colors: {
-            court: {
-              dark: '#0f5132',
-              main: '#198754',
-              light: '#20c997',
-              line: '#ffffff',
-            }
           }
         }
       }
@@ -134,12 +126,12 @@
       <div class="flex items-center gap-2 flex-wrap">
         <div class="flex items-center bg-slate-800 rounded-lg px-2.5 py-1.5 border border-slate-700">
           <span class="text-xs text-slate-300 mr-2">คอร์ท:</span>
-          <button onclick="changeCourtCount(-1)" class="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold flex items-center justify-center transition">−</button>
+          <button type="button" onclick="changeCourtCount(-1)" class="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold flex items-center justify-center transition">−</button>
           <span id="courtCountDisplay" class="mx-2.5 font-bold text-emerald-400 min-w-[1.25rem] text-center">2</span>
-          <button onclick="changeCourtCount(1)" class="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold flex items-center justify-center transition">+</button>
+          <button type="button" onclick="changeCourtCount(1)" class="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold flex items-center justify-center transition">+</button>
         </div>
 
-        <button onclick="autoFillEmptyCourts()" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-sm font-semibold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
+        <button type="button" onclick="autoFillEmptyCourts()" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-sm font-semibold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
           <span>จัดลงคอร์ทว่างทั้งหมด</span>
         </button>
@@ -184,7 +176,7 @@
           <input type="checkbox" id="optAvoidRepeat" checked onchange="saveSettings()" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
           <span class="text-slate-700 font-medium text-xs sm:text-sm">กันคู่ซ้ำ / คู่แข่งซ้ำ</span>
         </label>
-        <button onclick="openResetModal()" class="text-xs text-rose-600 hover:text-rose-700 hover:underline font-medium flex items-center gap-1">
+        <button type="button" onclick="openResetModal()" class="text-xs text-rose-600 hover:text-rose-700 hover:underline font-medium flex items-center gap-1">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           เริ่มก๊วนใหม่
         </button>
@@ -202,20 +194,24 @@
           <span>🏟️ สนามแข่งขัน</span>
           <span id="activeMatchesBadge" class="text-xs font-medium bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">0 กำลังเล่น</span>
         </h2>
-        <span class="text-xs text-slate-500 hidden sm:inline">Tip: ระบบจะนับ +1 เกมและบันทึกประวัติคู่เมื่อกด "จบเกม"</span>
+        <span class="text-xs text-slate-500 hidden sm:inline">Tip: จบเกมแล้วทั้ง 4 คนจะพักอัตโนมัติ 1 เกม</span>
       </div>
       <div id="courtsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Courts rendered by JS -->
       </div>
     </section>
 
-    <!-- Tabs: Players Management & Match History -->
+    <!-- Tabs Card -->
     <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="flex border-b border-slate-200 bg-slate-50 px-2 sm:px-4 pt-2 gap-1 sm:gap-2">
-        <button id="tabBtnPlayers" onclick="switchTab('players')" class="px-4 py-2.5 text-sm font-semibold rounded-t-xl border-t border-l border-r border-slate-200 bg-white text-emerald-700 -mb-px flex items-center gap-2">
+      <!-- Tab Buttons -->
+      <div class="flex border-b border-slate-200 bg-slate-50 px-2 sm:px-4 pt-2 gap-1 sm:gap-2 overflow-x-auto">
+        <button type="button" id="tabBtnPlayers" onclick="switchTab('players')" class="px-4 py-2.5 text-sm font-semibold rounded-t-xl border-t border-l border-r border-slate-200 bg-white text-emerald-700 -mb-px flex items-center gap-2 shrink-0">
           <span>👥 รายชื่อผู้เล่น & คิว</span>
         </button>
-        <button id="tabBtnHistory" onclick="switchTab('history')" class="px-4 py-2.5 text-sm font-semibold rounded-t-xl border border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2">
+        <button type="button" id="tabBtnLeaderboard" onclick="switchTab('leaderboard')" class="px-4 py-2.5 text-sm font-semibold rounded-t-xl border border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 shrink-0">
+          <span>🏆 คะแนนสะสม</span>
+        </button>
+        <button type="button" id="tabBtnHistory" onclick="switchTab('history')" class="px-4 py-2.5 text-sm font-semibold rounded-t-xl border border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 shrink-0">
           <span>📜 ประวัติการแข่งขัน</span>
           <span id="historyCountBadge" class="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-full">0</span>
         </button>
@@ -227,11 +223,11 @@
         <form onsubmit="addPlayer(event)" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
             <div class="sm:col-span-6">
-              <label class="block text-xs font-medium text-slate-600 mb-1">ชื่อผู้เล่น</label>
+              <label for="newPlayerName" class="block text-xs font-medium text-slate-600 mb-1">ชื่อผู้เล่น</label>
               <input type="text" id="newPlayerName" required placeholder="เช่น บอส, เมย์, เต้..." class="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white" />
             </div>
             <div class="sm:col-span-3">
-              <label class="block text-xs font-medium text-slate-600 mb-1">สถานะเริ่มต้น</label>
+              <label for="newPlayerStatus" class="block text-xs font-medium text-slate-600 mb-1">สถานะเริ่มต้น</label>
               <select id="newPlayerStatus" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white">
                 <option value="available">พร้อมเล่น</option>
                 <option value="resting">พักก่อน</option>
@@ -251,34 +247,71 @@
           </div>
         </form>
 
-        <!-- Sort/Filter info -->
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>เรียงคิวตาม: <strong class="text-slate-700">จำนวนเกมน้อยสุด → นั่งรอนานสุด</strong></span>
+        <!-- Player List Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs text-slate-500">
+            เรียงตามลำดับคิว: <strong class="text-slate-700">ว่าง → เล่นน้อยเกมสุด → รอนานสุด</strong>
+          </div>
           <div class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" onclick="copyPlayerList()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition flex items-center gap-1 active:scale-95">
+            <button type="button" onclick="copyPlayerList()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1 active:scale-95">
               <span>📋 คัดลอกรายชื่อ</span>
             </button>
-            <button type="button" onclick="openImportModal()" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold transition flex items-center gap-1 active:scale-95">
+            <button type="button" onclick="openImportModal()" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition flex items-center gap-1 active:scale-95">
               <span>📥 นำเข้ารายชื่อ</span>
             </button>
           </div>
         </div>
 
-        <!-- Players Table (Responsive) -->
+        <!-- Players Table -->
         <div class="overflow-x-auto -mx-4 sm:mx-0">
-          <table class="w-full text-left border-collapse min-w-[500px]">
+          <table class="w-full text-left border-collapse min-w-[540px]">
             <thead>
               <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 bg-slate-50/70">
-                <th class="py-2.5 px-4 w-12 text-center">คิว</th>
+                <th class="py-2.5 px-4 w-16 text-center">คิว</th>
                 <th class="py-2.5 px-3">ชื่อผู้เล่น</th>
                 <th class="py-2.5 px-3 text-center">สถานะ</th>
                 <th class="py-2.5 px-3 text-center">เกมที่เล่น</th>
-                <th class="py-2.5 px-3 text-center">เวลารอ</th>
+                <th class="py-2.5 px-3 text-center">รอมาแล้ว</th>
                 <th class="py-2.5 px-4 text-right">จัดการ</th>
               </tr>
             </thead>
             <tbody id="playersTableBody" class="divide-y divide-slate-100 text-sm">
               <!-- Players rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Leaderboard (สรุปคะแนนรายไตรมาส) -->
+      <div id="tabLeaderboard" class="hidden p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-800">🏆 ตารางคะแนนสะสม (สรุปรายไตรมาส)</h3>
+            <p class="text-xs text-slate-500">ผู้ชนะในแต่ละคู่รับ +1 คะแนนอัตโนมัติ (เมื่อจบเกมและมีผลแพ้-ชนะ)</p>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" onclick="copyLeaderboard()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1 active:scale-95">
+              <span>📋 คัดลอกสรุปคะแนน</span>
+            </button>
+            <button type="button" onclick="resetQuarterScores()" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-semibold transition flex items-center gap-1 active:scale-95">
+              <span>🔄 รีเซ็ตคะแนนไตรมาส</span>
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto -mx-4 sm:mx-0">
+          <table class="w-full text-left border-collapse min-w-[460px]">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 bg-slate-50/70">
+                <th class="py-2.5 px-4 w-16 text-center">อันดับ</th>
+                <th class="py-2.5 px-3">ชื่อผู้เล่น</th>
+                <th class="py-2.5 px-3 text-center">คะแนน (ชนะ)</th>
+                <th class="py-2.5 px-3 text-center">แพ้</th>
+                <th class="py-2.5 px-3 text-center">เสมอ</th>
+                <th class="py-2.5 px-4 text-center">อัตราชนะ</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardTableBody" class="divide-y divide-slate-100 text-sm">
+              <!-- Leaderboard rendered by JS -->
             </tbody>
           </table>
         </div>
@@ -313,13 +346,13 @@
       </div>
       <p class="text-sm text-slate-600">เลือกสิ่งที่ต้องการรีเซ็ต:</p>
       <div class="space-y-2">
-        <button onclick="resetStatsOnly()" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition">
-          รีเซ็ตแค่จำนวนเกม & ประวัติ (เก็บรายชื่อไว้)
+        <button type="button" onclick="resetStatsOnly()" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition">
+          รีเซ็ตแค่จำนวนเกม & ประวัติ (เก็บรายชื่อ & คะแนนไตรมาสไว้)
         </button>
-        <button onclick="resetAllData()" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition">
+        <button type="button" onclick="resetAllData()" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition">
           ล้างทั้งหมดและโหลดรายชื่อตัวอย่าง
         </button>
-        <button onclick="closeResetModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+        <button type="button" onclick="closeResetModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
           ยกเลิก
         </button>
       </div>
@@ -360,7 +393,7 @@
     </div>
   </div>
 
-  <!-- Scoreboard Pop-up Modal -->
+  <!-- Scoreboard Pop-up Modal (Full-screen for iPad) -->
   <div id="scoreboardModal" class="hidden fixed inset-0 z-50 bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-0">
     <div class="bg-slate-900 text-white w-full h-[100dvh] overflow-hidden flex flex-col">
       <!-- Header -->
@@ -453,33 +486,100 @@
     // Application State
     // =========================================================================
     let state = {
-      players: [],         // { id, name, status: 'available'|'playing'|'resting', gamesPlayed, virtualOffset, lastPlayedAt }
-      courts: [],          // { id, match: null | { teamA: [id, id], teamB: [id, id], startedAt } }
+      players: [],         // { id, name, status: 'available'|'playing'|'resting', gamesPlayed, virtualOffset, lastPlayedAt, autoRest, wins, losses, draws }
       courtCount: 2,
-      history: [],         // { id, courtId, teamA: [{name}], teamB: [{name}], finishedAt, durationSec }
-      pairHistory: {},     // { "id1_id2": count }
-      opponentHistory: {}, // { "id1_id2": count }
+      courts: [],          // { id, match: null | { teamA: [id, id], teamB: [id, id], scoreA, scoreB, startedAt } }
+      history: [],         // { id, courtId, teamA: [{name}], teamB: [{name}], scoreA, scoreB, winnerSide, finishedAt, durationSec }
+      pairHistory: {},     // { "id1__id2": count }
+      opponentHistory: {}, // { "id1__id2": count }
+      currentTab: 'players',
       settings: {
         avoidRepeat: true,
       },
-      currentTab: 'players',
     };
 
+    let activeScoreboardCourtId = null;
     let timerInterval = null;
     let toastTimeout = null;
-    let activeScoreboardCourtId = null;
 
     // =========================================================================
-    // Initialization & Persistence
+    // Helper Functions
     // =========================================================================
     function generateId() {
-      return 'p_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+      return 'p_' + Math.random().toString(36).slice(2, 9) + '_' + Date.now().toString(36);
+    }
+
+    function getPlayerById(id) {
+      return state.players.find(p => p.id === id) || null;
+    }
+
+    function releaseCourtPlayers(match) {
+      if (!match) return;
+      [...match.teamA, ...match.teamB].forEach(id => {
+        const p = getPlayerById(id);
+        if (p && p.status === 'playing') {
+          p.status = 'available';
+        }
+      });
     }
 
     function pairKey(id1, id2) {
       return id1 < id2 ? `${id1}__${id2}` : `${id2}__${id1}`;
     }
 
+    function effectiveGames(player) {
+      return (player.gamesPlayed || 0) + (player.virtualOffset || 0);
+    }
+
+    function getSortedQueue(playersList) {
+      return [...playersList].sort((a, b) => {
+        const diff = effectiveGames(a) - effectiveGames(b);
+        if (diff !== 0) return diff;
+        return (a.lastPlayedAt || 0) - (b.lastPlayedAt || 0);
+      });
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const min = Math.floor(totalSec / 60);
+      const sec = totalSec % 60;
+      return `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+    }
+
+    function formatWaitTime(lastPlayedAt) {
+      if (!lastPlayedAt) return '–';
+      const sec = Math.max(0, Math.floor((Date.now() - lastPlayedAt) / 1000));
+      if (sec < 60) return 'เพิ่งว่าง';
+      const min = Math.floor(sec / 60);
+      return `${min} นาที`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, icon = '✅') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden', 'toast-enter');
+      void toast.offsetWidth;
+      toast.classList.add('toast-enter');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // Storage
+    // =========================================================================
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -498,6 +598,16 @@
             ...parsed,
             settings: { ...state.settings, ...(parsed.settings || {}) },
           };
+          // Ensure new fields exist on loaded players
+          state.players = (state.players || []).map(p => ({
+            gamesPlayed: 0,
+            virtualOffset: 0,
+            autoRest: false,
+            wins: 0,
+            losses: 0,
+            draws: 0,
+            ...p,
+          }));
           syncCourtsArray();
           return;
         }
@@ -515,7 +625,11 @@
         status: 'available',
         gamesPlayed: 0,
         virtualOffset: 0,
-        lastPlayedAt: now - (SAMPLE_PLAYERS.length - idx) * 60000, // staggered join order
+        lastPlayedAt: now - (SAMPLE_PLAYERS.length - idx) * 60000,
+        autoRest: false,
+        wins: 0,
+        losses: 0,
+        draws: 0,
       }));
       state.courtCount = 2;
       state.courts = [];
@@ -527,12 +641,10 @@
     }
 
     function syncCourtsArray() {
-      // Ensure courts array matches courtCount (1 to 10)
       while (state.courts.length < state.courtCount) {
         state.courts.push({ id: state.courts.length + 1, match: null });
       }
       if (state.courts.length > state.courtCount) {
-        // Release players from removed courts if any
         for (let i = state.courtCount; i < state.courts.length; i++) {
           const c = state.courts[i];
           if (c.match) {
@@ -549,18 +661,16 @@
     }
 
     // =========================================================================
-    // Fair Matchmaking Algorithm (ล็อกจำนวนรอบ + กันคู่ซ้ำ)
+    // Fair Matchmaking Algorithm (ล็อกจำนวนรอบ + สุ่มจริงในกลุ่มเท่ากัน + กันคู่ซ้ำ)
     // =========================================================================
     function evaluateSplit(tA, tB) {
       let penalty = 0;
 
-      // 1. Avoid repeat teammates (Heavy penalty)
       if (state.settings.avoidRepeat) {
         const pA = state.pairHistory[pairKey(tA[0].id, tA[1].id)] || 0;
         const pB = state.pairHistory[pairKey(tB[0].id, tB[1].id)] || 0;
         penalty += (pA + pB) * 100;
 
-        // 2. Avoid repeat opponents (Moderate penalty)
         for (const a of tA) {
           for (const b of tB) {
             const opp = state.opponentHistory[pairKey(a.id, b.id)] || 0;
@@ -569,7 +679,6 @@
         }
       }
 
-      // Small random tie-breaker so equal splits feel fresh
       penalty += Math.random() * 5;
       return penalty;
     }
@@ -599,7 +708,6 @@
       const court = state.courts.find(c => c.id === courtId);
       if (!court) return false;
 
-      // If reshuffling, release current court players back to available pool temporarily
       if (isReshuffle && court.match) {
         releaseCourtPlayers(court.match);
         court.match = null;
@@ -612,9 +720,7 @@
         return false;
       }
 
-      // Pick 4 players fairly: prioritize lowest effective games,
-      // and randomly shuffle within the same game-count tier so the first draw
-      // (and reshuffles) are truly random instead of following list order.
+      // Group by effective games count, then Fisher-Yates shuffle within each tier
       const tierMap = new Map();
       for (const p of available) {
         const g = effectiveGames(p);
@@ -623,9 +729,9 @@
       }
       const sortedTiers = [...tierMap.keys()].sort((a, b) => a - b);
       const selectedFour = [];
+
       for (const tier of sortedTiers) {
         const group = tierMap.get(tier);
-        // Fisher-Yates shuffle within the tier
         for (let i = group.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [group[i], group[j]] = [group[j], group[i]];
@@ -642,7 +748,6 @@
 
       const best = pickBestSplit(selectedFour);
 
-      // Update player status to playing
       selectedFour.forEach(p => { p.status = 'playing'; });
 
       court.match = {
@@ -713,13 +818,40 @@
         return p ? { name: p.name } : { name: '?' };
       });
 
-      // Increment games played & update lastPlayedAt
-      [...teamA, ...teamB].forEach(id => {
+      // Release players who were resting for 1 game (autoRest) before cooling down the new 4
+      state.players.forEach(p => {
+        if (p.status === 'resting' && p.autoRest && !teamA.includes(p.id) && !teamB.includes(p.id)) {
+          p.status = 'available';
+          p.autoRest = false;
+        }
+      });
+
+      // Determine winner for quarterly points (+1 win point)
+      const hasResult = scoreA !== scoreB;
+      const winnerSide = hasResult ? (scoreA > scoreB ? 'A' : 'B') : 'draw';
+
+      teamA.forEach(id => {
         const p = getPlayerById(id);
         if (p) {
           p.gamesPlayed += 1;
           p.lastPlayedAt = now;
-          p.status = 'available';
+          p.status = 'resting';
+          p.autoRest = true;
+          if (winnerSide === 'A') p.wins = (p.wins || 0) + 1;
+          else if (winnerSide === 'B') p.losses = (p.losses || 0) + 1;
+          else p.draws = (p.draws || 0) + 1;
+        }
+      });
+      teamB.forEach(id => {
+        const p = getPlayerById(id);
+        if (p) {
+          p.gamesPlayed += 1;
+          p.lastPlayedAt = now;
+          p.status = 'resting';
+          p.autoRest = true;
+          if (winnerSide === 'B') p.wins = (p.wins || 0) + 1;
+          else if (winnerSide === 'A') p.losses = (p.losses || 0) + 1;
+          else p.draws = (p.draws || 0) + 1;
         }
       });
 
@@ -731,6 +863,7 @@
         teamB: teamBSnap,
         scoreA,
         scoreB,
+        winnerSide,
         finishedAt: now,
         durationSec,
       });
@@ -741,9 +874,49 @@
       }
       saveState();
       renderAll();
-      showToast(`จบเกมคอร์ท ${court.id} เรียบร้อย! (+1 เกมทุกคน)`, '🎉');
+      showToast(`จบเกมคอร์ท ${court.id} แล้ว! (ทั้ง 4 คนพัก 1 เกม)`, '🎉');
     }
 
+    function clearCourt(courtId) {
+      const court = state.courts.find(c => c.id === courtId);
+      if (!court || !court.match) return;
+      releaseCourtPlayers(court.match);
+      court.match = null;
+      if (activeScoreboardCourtId === courtId) {
+        closeScoreboardModal();
+      }
+      saveState();
+      renderAll();
+      showToast(`นำผู้เล่นออกจากคอร์ท ${court.id} แล้ว (ไม่นับเกม)`, '↩️');
+    }
+
+    function shuffleWithinCourt(courtId) {
+      const court = state.courts.find(c => c.id === courtId);
+      if (!court || !court.match) return;
+      const ids = [...court.match.teamA, ...court.match.teamB];
+      const players = ids.map(getPlayerById).filter(Boolean);
+      if (players.length !== 4) return;
+
+      const currentKey = pairKey(court.match.teamA[0], court.match.teamA[1]);
+      const [p0, p1, p2, p3] = players;
+      const splits = [
+        { teamA: [p0, p1], teamB: [p2, p3] },
+        { teamA: [p0, p2], teamB: [p1, p3] },
+        { teamA: [p0, p3], teamB: [p1, p2] },
+      ];
+      const idx = splits.findIndex(s => pairKey(s.teamA[0].id, s.teamA[1].id) === currentKey);
+      const nextSplit = splits[(idx + 1) % 3];
+
+      court.match.teamA = nextSplit.teamA.map(p => p.id);
+      court.match.teamB = nextSplit.teamB.map(p => p.id);
+      saveState();
+      renderAll();
+      showToast(`สลับฝั่งผู้เล่นในคอร์ท ${court.id} แล้ว`, '🔄');
+    }
+
+    // =========================================================================
+    // Scoreboard Modal Actions
+    // =========================================================================
     function openScoreboardModal(courtId) {
       const court = state.courts.find(c => c.id === courtId);
       if (!court || !court.match) return;
@@ -794,43 +967,7 @@
 
     function finishMatchFromScoreboard() {
       if (activeScoreboardCourtId === null) return;
-      const id = activeScoreboardCourtId;
-      finishMatch(id);
-    }
-
-    function clearCourt(courtId) {
-      const court = state.courts.find(c => c.id === courtId);
-      if (!court || !court.match) return;
-      releaseCourtPlayers(court.match);
-      court.match = null;
-      saveState();
-      renderAll();
-      showToast(`นำผู้เล่นออกจากคอร์ท ${court.id} แล้ว (ไม่นับเกม)`, '↩️');
-    }
-
-    function shuffleWithinCourt(courtId) {
-      const court = state.courts.find(c => c.id === courtId);
-      if (!court || !court.match) return;
-      const ids = [...court.match.teamA, ...court.match.teamB];
-      const players = ids.map(getPlayerById).filter(Boolean);
-      if (players.length !== 4) return;
-
-      // Cycle through the 3 splits based on current arrangement
-      const currentKey = pairKey(court.match.teamA[0], court.match.teamA[1]);
-      const [p0, p1, p2, p3] = players;
-      const splits = [
-        { teamA: [p0, p1], teamB: [p2, p3] },
-        { teamA: [p0, p2], teamB: [p1, p3] },
-        { teamA: [p0, p3], teamB: [p1, p2] },
-      ];
-      const idx = splits.findIndex(s => pairKey(s.teamA[0].id, s.teamA[1].id) === currentKey);
-      const nextSplit = splits[(idx + 1) % 3];
-
-      court.match.teamA = nextSplit.teamA.map(p => p.id);
-      court.match.teamB = nextSplit.teamB.map(p => p.id);
-      saveState();
-      renderAll();
-      showToast(`สลับฝั่งผู้เล่นในคอร์ท ${court.id} แล้ว`, '🔄');
+      finishMatch(activeScoreboardCourtId);
     }
 
     // =========================================================================
@@ -869,6 +1006,10 @@
         gamesPlayed: 0,
         virtualOffset,
         lastPlayedAt: Date.now(),
+        autoRest: false,
+        wins: 0,
+        losses: 0,
+        draws: 0,
       });
 
       nameInput.value = '';
@@ -881,8 +1022,9 @@
       const p = getPlayerById(id);
       if (!p || p.status === 'playing') return;
       p.status = p.status === 'resting' ? 'available' : 'resting';
+      p.autoRest = false;
       if (p.status === 'available') {
-        p.lastPlayedAt = Date.now(); // return to back of tie-break queue
+        p.lastPlayedAt = Date.now();
       }
       saveState();
       renderAll();
@@ -949,7 +1091,6 @@
       const modeInput = document.querySelector('input[name="importMode"]:checked');
       const mode = modeInput ? modeInput.value : 'replace';
 
-      // Split by newline or comma, strip numbering/bullets if pasted from chat
       const names = raw
         .split(/[\n,]+/)
         .map(line => line.replace(/^\s*\d+[.)]\s*/, '').replace(/^[-•*]\s*/, '').trim())
@@ -973,6 +1114,10 @@
           gamesPlayed: 0,
           virtualOffset: 0,
           lastPlayedAt: now - (names.length - idx) * 1000,
+          autoRest: false,
+          wins: 0,
+          losses: 0,
+          draws: 0,
         }));
       } else {
         names.forEach((name, idx) => {
@@ -983,6 +1128,10 @@
             gamesPlayed: 0,
             virtualOffset: 0,
             lastPlayedAt: now + idx,
+            autoRest: false,
+            wins: 0,
+            losses: 0,
+            draws: 0,
           });
         });
       }
@@ -994,19 +1143,22 @@
     }
 
     // =========================================================================
-    // Reset Modal Actions
+    // Reset & Leaderboard Actions
     // =========================================================================
     function openResetModal() {
       document.getElementById('resetModal').classList.remove('hidden');
     }
+
     function closeResetModal() {
       document.getElementById('resetModal').classList.add('hidden');
     }
+
     function resetStatsOnly() {
       const now = Date.now();
       state.courts.forEach(c => { c.match = null; });
       state.players.forEach((p, idx) => {
-        p.status = p.status === 'resting' ? 'resting' : 'available';
+        p.status = (p.status === 'resting' && !p.autoRest) ? 'resting' : 'available';
+        p.autoRest = false;
         p.gamesPlayed = 0;
         p.virtualOffset = 0;
         p.lastPlayedAt = now - (state.players.length - idx) * 1000;
@@ -1017,178 +1169,305 @@
       saveState();
       renderAll();
       closeResetModal();
-      showToast('รีเซ็ตจำนวนเกมและประวัติทั้งหมดแล้ว', '🔄');
+      showToast('รีเซ็ตจำนวนเกมและประวัติแล้ว (คะแนนสะสมไตรมาสยังอยู่ครบ)', '🔄');
     }
+
     function resetAllData() {
       initSampleData();
       renderAll();
       closeResetModal();
-      showToast('ล้างข้อมูลและโหลดรายชื่อตัวอย่างใหม่แล้ว', '✨');
+      showToast('ล้างข้อมูลทั้งหมดและโหลดรายชื่อตัวอย่างแล้ว', '🗑️');
+    }
+
+    function resetQuarterScores() {
+      state.players.forEach(p => {
+        p.wins = 0;
+        p.losses = 0;
+        p.draws = 0;
+      });
+      saveState();
+      renderAll();
+      showToast('รีเซ็ตคะแนนสะสมไตรมาสเป็น 0 เรียบร้อยแล้ว', '🏆');
+    }
+
+    function copyLeaderboard() {
+      if (state.players.length === 0) {
+        showToast('ยังไม่มีรายชื่อผู้เล่น', '⚠️');
+        return;
+      }
+      const ranked = [...state.players].sort((a, b) => {
+        const diff = (b.wins || 0) - (a.wins || 0);
+        if (diff !== 0) return diff;
+        return (a.losses || 0) - (b.losses || 0);
+      });
+      const text = [
+        '🏆 สรุปคะแนนสะสมก๊วนแบดมินตัน',
+        ...ranked.map((p, i) => `${i + 1}. ${p.name} — ${p.wins || 0} คะแนน (แพ้ ${p.losses || 0} / เสมอ ${p.draws || 0})`),
+      ].join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, text.length);
+
+      try {
+        const ok = document.execCommand('copy');
+        if (ok) {
+          showToast('คัดลอกสรุปคะแนนแล้ว!', '📋');
+        } else {
+          showToast('คัดลอกไม่สำเร็จ กรุณาลองอีกครั้ง', '⚠️');
+        }
+      } catch (e) {
+        showToast('ไม่สามารถคัดลอกได้ในเบราว์เซอร์นี้', '⚠️');
+      } finally {
+        document.body.removeChild(textarea);
+      }
     }
 
     // =========================================================================
-    // Tabs
+    // Tab Switching
     // =========================================================================
     function switchTab(tab) {
       state.currentTab = tab;
       const isPlayers = tab === 'players';
+      const isLeaderboard = tab === 'leaderboard';
+      const isHistory = tab === 'history';
+
       document.getElementById('tabPlayers').classList.toggle('hidden', !isPlayers);
-      document.getElementById('tabHistory').classList.toggle('hidden', isPlayers);
+      document.getElementById('tabLeaderboard').classList.toggle('hidden', !isLeaderboard);
+      document.getElementById('tabHistory').classList.toggle('hidden', !isHistory);
 
-      const btnP = document.getElementById('tabBtnPlayers');
-      const btnH = document.getElementById('tabBtnHistory');
+      const activeCls = 'px-4 py-2.5 text-sm font-semibold rounded-t-xl border-t border-l border-r border-slate-200 bg-white text-emerald-700 -mb-px flex items-center gap-2 shrink-0';
+      const inactiveCls = 'px-4 py-2.5 text-sm font-semibold rounded-t-xl border border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 shrink-0';
 
-      if (isPlayers) {
-        btnP.className = 'px-4 py-2.5 text-sm font-semibold rounded-t-xl border-t border-l border-r border-slate-200 bg-white text-emerald-700 -mb-px flex items-center gap-2';
-        btnH.className = 'px-4 py-2.5 text-sm font-semibold rounded-t-xl border border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2';
-      } else {
-        btnH.className = 'px-4 py-2.5 text-sm font-semibold rounded-t-xl border-t border-l border-r border-slate-200 bg-white text-emerald-700 -mb-px flex items-center gap-2';
-        btnP.className = 'px-4 py-2.5 text-sm font-semibold rounded-t-xl border border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2';
-      }
+      document.getElementById('tabBtnPlayers').className = isPlayers ? activeCls : inactiveCls;
+      document.getElementById('tabBtnLeaderboard').className = isLeaderboard ? activeCls : inactiveCls;
+      document.getElementById('tabBtnHistory').className = isHistory ? activeCls : inactiveCls;
       saveState();
     }
 
     // =========================================================================
-    // Rendering
+    // Rendering Functions
     // =========================================================================
+    function renderStats() {
+      const total = state.players.length;
+      const available = state.players.filter(p => p.status === 'available').length;
+      const playing = state.players.filter(p => p.status === 'playing').length;
+      const resting = state.players.filter(p => p.status === 'resting').length;
+
+      document.getElementById('courtCountDisplay').textContent = state.courtCount;
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statAvailable').textContent = available;
+      document.getElementById('statPlaying').textContent = playing;
+      document.getElementById('statResting').textContent = resting;
+
+      const games = state.players.map(p => p.gamesPlayed || 0);
+      const minG = games.length ? Math.min(...games) : 0;
+      const maxG = games.length ? Math.max(...games) : 0;
+      document.getElementById('statSpread').textContent = `${minG} – ${maxG}`;
+
+      document.getElementById('optAvoidRepeat').checked = !!state.settings.avoidRepeat;
+
+      const activeMatches = state.courts.filter(c => c.match).length;
+      document.getElementById('activeMatchesBadge').textContent = `${activeMatches} กำลังเล่น`;
+      document.getElementById('historyCountBadge').textContent = state.history.length;
+    }
+
     function renderCourts() {
       const container = document.getElementById('courtsContainer');
-      document.getElementById('courtCountDisplay').textContent = state.courtCount;
+      const availableCount = state.players.filter(p => p.status === 'available').length;
 
-      let activeCount = 0;
-      const html = state.courts.map(court => {
+      container.innerHTML = state.courts.map(court => {
         if (!court.match) {
           return `
-            <div class="bg-white rounded-2xl border-2 border-dashed border-slate-300 p-5 flex flex-col items-center justify-center min-h-[210px] text-center transition hover:border-emerald-400">
-              <div class="text-slate-400 font-bold text-lg mb-1">คอร์ท ${court.id}</div>
-              <p class="text-xs text-slate-400 mb-4">สนามว่าง • พร้อมจัดผู้เล่นลงตี</p>
-              <button onclick="assignMatchToCourt(${court.id}, false)" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow transition flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                สุ่มจัดคู่ลงคอร์ทนี้
-              </button>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+              <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                  <h3 class="font-bold text-slate-700">คอร์ท ${court.id}</h3>
+                </div>
+                <span class="text-xs font-medium text-slate-400">ว่าง</span>
+              </div>
+              <div class="p-6 flex-1 flex flex-col items-center justify-center text-center gap-3 min-h-[180px]">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl">🏸</div>
+                <p class="text-sm text-slate-500">
+                  ${availableCount >= 4
+                    ? `มีผู้เล่นพร้อมลงสนาม <strong class="text-emerald-600">${availableCount}</strong> คน`
+                    : `ผู้เล่นว่างไม่ครบ 4 คน (ตอนนี้มี ${availableCount} คน)`}
+                </p>
+                <button type="button" onclick="assignMatchToCourt(${court.id}, false)"
+                  ${availableCount < 4 ? 'disabled' : ''}
+                  class="px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2
+                  ${availableCount >= 4
+                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow active:scale-95'
+                    : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+                  <span>🎲 สุ่มจับคู่ลงคอร์ทนี้</span>
+                </button>
+              </div>
             </div>
           `;
         }
 
-        activeCount++;
         const teamA = court.match.teamA.map(getPlayerById).filter(Boolean);
         const teamB = court.match.teamB.map(getPlayerById).filter(Boolean);
+        const scoreA = court.match.scoreA || 0;
+        const scoreB = court.match.scoreB || 0;
+        const hasScore = scoreA > 0 || scoreB > 0;
         const elapsed = formatDuration(Date.now() - court.match.startedAt);
 
-        const renderTeamCard = (players, label) => `
-          <div class="flex flex-col justify-center space-y-2 z-10 py-1 px-2">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-emerald-100/90 px-1">
-              <span>${label}</span>
-            </div>
-            ${players.map(p => `
-              <div class="bg-white/95 backdrop-blur-sm rounded-xl px-3.5 py-2.5 shadow-sm flex items-center justify-between gap-2">
-                <span class="font-bold text-slate-800 text-sm sm:text-base truncate">${escapeHtml(p.name)}</span>
-                <span class="text-xs text-slate-500 font-medium shrink-0 bg-slate-100 px-2 py-0.5 rounded-full">${p.gamesPlayed} เกม</span>
-              </div>
-            `).join('')}
+        const renderSlot = (p) => p ? `
+          <div class="bg-white/95 rounded-xl px-3 py-2.5 flex items-center justify-between shadow-sm">
+            <span class="font-bold text-slate-800 text-sm sm:text-base truncate">${escapeHtml(p.name)}</span>
+            <span class="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full shrink-0 ml-2">${p.gamesPlayed || 0} เกม</span>
           </div>
-        `;
+        ` : '';
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-            <!-- Court Header -->
-            <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden flex flex-col">
+            <div class="px-4 py-2.5 bg-emerald-50/70 border-b border-emerald-100 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="font-bold text-slate-800">คอร์ท ${court.id}</span>
+                <h3 class="font-bold text-slate-800">คอร์ท ${court.id}</h3>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-mono font-bold text-slate-600 bg-slate-200/80 px-2 py-0.5 rounded-md court-timer" data-started="${court.match.startedAt}">⏱ ${elapsed}</span>
+              <span data-court-timer="${court.id}" class="text-xs font-mono font-semibold text-emerald-700 bg-white px-2.5 py-1 rounded-lg border border-emerald-200">⏱ ${elapsed}</span>
+            </div>
+
+            <div class="court-surface p-4 flex-1">
+              <div class="court-net grid grid-cols-1 sm:grid-cols-2 gap-4 relative z-10">
+                <div class="space-y-2 sm:pr-2">
+                  <div class="text-xs font-semibold text-emerald-100">ฝั่ง A</div>
+                  ${teamA.map(renderSlot).join('')}
+                </div>
+                <div class="space-y-2 sm:pl-2">
+                  <div class="text-xs font-semibold text-emerald-100">ฝั่ง B</div>
+                  ${teamB.map(renderSlot).join('')}
+                </div>
               </div>
             </div>
 
-            <!-- Court Green Field -->
-            <div class="court-surface court-net p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-center">
-              ${renderTeamCard(teamA, 'ฝั่ง A')}
-              ${renderTeamCard(teamB, 'ฝั่ง B')}
-            </div>
-
-            <!-- Court Actions -->
-            <div class="p-3 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <button onclick="openScoreboardModal(${court.id})" title="เริ่มเกมและเปิดหน้าต่างนับคะแนน" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition active:scale-95">
-                  ▶️ เริ่มเกม${(court.match.scoreA || court.match.scoreB) ? ` (${court.match.scoreA || 0}-${court.match.scoreB || 0})` : ''}
+            <div class="px-3 py-2.5 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" onclick="openScoreboardModal(${court.id})" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition active:scale-95">
+                  ▶️ เริ่มเกม${hasScore ? ` (${scoreA}-${scoreB})` : ''}
                 </button>
-                <button onclick="shuffleWithinCourt(${court.id})" title="สลับฝั่งผู้เล่น 4 คนนี้" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                <button type="button" onclick="shuffleWithinCourt(${court.id})" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition active:scale-95">
                   🔄 สลับฝั่ง
                 </button>
-                <button onclick="assignMatchToCourt(${court.id}, true)" title="ปล่อย 4 คนนี้ออกแล้วสุ่มใหม่" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                <button type="button" onclick="assignMatchToCourt(${court.id}, true)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition active:scale-95">
                   🎲 สุ่มใหม่
                 </button>
-                <button onclick="clearCourt(${court.id})" title="นำผู้เล่นออกโดยไม่นับเกม" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition">
+                <button type="button" onclick="clearCourt(${court.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition active:scale-95">
                   ✕ ออก
                 </button>
               </div>
-              <button onclick="finishMatch(${court.id})" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-sm font-bold shadow-sm transition flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                จบเกม
+              <button type="button" onclick="finishMatch(${court.id})" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95">
+                ✓ จบเกม
               </button>
             </div>
           </div>
         `;
       }).join('');
-
-      container.innerHTML = html;
-      document.getElementById('activeMatchesBadge').textContent = `${activeCount} กำลังเล่น`;
     }
 
     function renderPlayers() {
       const tbody = document.getElementById('playersTableBody');
-
-      // Show available sorted by queue first, then playing, then resting
-      const avail = getSortedQueue(state.players.filter(p => p.status === 'available'));
-      const playing = state.players.filter(p => p.status === 'playing');
-      const resting = state.players.filter(p => p.status === 'resting');
-      const ordered = [...avail, ...playing, ...resting];
-
-      if (ordered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">ยังไม่มีรายชื่อผู้เล่น กดเพิ่มด้านบนได้เลยครับ</td></tr>`;
+      if (state.players.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">ยังไม่มีรายชื่อผู้เล่น เพิ่มชื่อด้านบนได้เลยครับ</td></tr>`;
         return;
       }
 
+      const availableSorted = getSortedQueue(state.players.filter(p => p.status === 'available'));
+      const playingList = state.players.filter(p => p.status === 'playing');
+      const restingList = state.players.filter(p => p.status === 'resting');
+      const ordered = [...availableSorted, ...playingList, ...restingList];
+
       tbody.innerHTML = ordered.map(p => {
-        const qIndex = p.status === 'available' ? avail.indexOf(p) + 1 : null;
+        const queueIndex = p.status === 'available' ? availableSorted.findIndex(x => x.id === p.id) + 1 : null;
+
         let statusBadge = '';
         if (p.status === 'available') {
           statusBadge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">ว่าง</span>`;
         } else if (p.status === 'playing') {
           statusBadge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">กำลังตี</span>`;
         } else {
-          statusBadge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">พัก</span>`;
+          statusBadge = p.autoRest
+            ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">พัก 1 เกม</span>`
+            : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">พัก</span>`;
         }
 
+        const waitText = p.status === 'available' ? formatWaitTime(p.lastPlayedAt) : '–';
+        const gamesDisplay = p.virtualOffset > 0
+          ? `<span class="font-bold text-slate-800">${p.gamesPlayed}</span> <span class="text-[11px] text-slate-400">(คิว +${p.virtualOffset})</span>`
+          : `<span class="font-bold text-slate-800">${p.gamesPlayed}</span>`;
+
         return `
-          <tr class="hover:bg-slate-50/80 transition ${p.status === 'resting' ? 'opacity-65' : ''}">
-            <td class="py-2.5 px-4 text-center font-bold ${qIndex && qIndex <= 4 ? 'text-emerald-600' : 'text-slate-400'}">
-              ${qIndex ? `#${qIndex}` : '–'}
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-2.5 px-4 text-center">
+              ${queueIndex ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold ${queueIndex <= 4 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">${queueIndex}</span>` : '<span class="text-slate-300">–</span>'}
             </td>
-            <td class="py-2.5 px-3 font-semibold text-slate-800">
-              ${escapeHtml(p.name)}
-              ${p.virtualOffset > 0 ? `<span class="ml-1 text-[10px] font-normal text-slate-400" title="จำนวนเกมตั้งต้นสำหรับคนมาสาย">(+${p.virtualOffset} คิว)</span>` : ''}
-            </td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${escapeHtml(p.name)}</td>
             <td class="py-2.5 px-3 text-center">${statusBadge}</td>
+            <td class="py-2.5 px-3 text-center">${gamesDisplay}</td>
+            <td class="py-2.5 px-3 text-center text-xs text-slate-500" data-wait-player="${p.id}">${waitText}</td>
+            <td class="py-2.5 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                ${p.status !== 'playing' ? `
+                  <button type="button" onclick="togglePlayerRest('${p.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${p.status === 'resting' ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700' : 'bg-amber-50 hover:bg-amber-100 text-amber-700'}">
+                    ${p.status === 'resting' ? 'กลับมาเล่น' : 'พัก'}
+                  </button>
+                  <button type="button" onclick="deletePlayer('${p.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="ลบผู้เล่น">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                ` : `<span class="text-xs text-slate-400 px-2">อยู่ในคอร์ท</span>`}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('leaderboardTableBody');
+      if (!tbody) return;
+
+      if (state.players.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">ยังไม่มีรายชื่อผู้เล่น</td></tr>`;
+        return;
+      }
+
+      const ranked = [...state.players].sort((a, b) => {
+        const diff = (b.wins || 0) - (a.wins || 0);
+        if (diff !== 0) return diff;
+        return (a.losses || 0) - (b.losses || 0);
+      });
+
+      tbody.innerHTML = ranked.map((p, idx) => {
+        const wins = p.wins || 0;
+        const losses = p.losses || 0;
+        const draws = p.draws || 0;
+        const total = wins + losses + draws;
+        const winRate = total > 0 ? Math.round((wins / total) * 100) : 0;
+
+        let rankBadge = `<span class="text-slate-400 font-bold">#${idx + 1}</span>`;
+        if (idx === 0 && wins > 0) rankBadge = `<span class="text-lg">🥇</span>`;
+        else if (idx === 1 && wins > 0) rankBadge = `<span class="text-lg">🥈</span>`;
+        else if (idx === 2 && wins > 0) rankBadge = `<span class="text-lg">🥉</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-2.5 px-4 text-center">${rankBadge}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${escapeHtml(p.name)}</td>
             <td class="py-2.5 px-3 text-center">
-              <span class="font-bold text-slate-800">${p.gamesPlayed}</span>
-              <span class="text-xs text-slate-400"> เกม</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">+${wins}</span>
             </td>
-            <td class="py-2.5 px-3 text-center text-xs text-slate-500">
-              ${p.status === 'available' ? formatWaitTime(p.lastPlayedAt) : '–'}
-            </td>
-            <td class="py-2.5 px-4 text-right whitespace-nowrap space-x-1">
-              ${p.status !== 'playing' ? `
-                <button onclick="togglePlayerRest('${p.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${p.status === 'resting' ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'bg-amber-50 text-amber-700 hover:bg-amber-100'}">
-                  ${p.status === 'resting' ? 'กลับมาเล่น' : 'พักก่อน'}
-                </button>
-                <button onclick="deletePlayer('${p.id}')" class="px-2 py-1 rounded-lg text-xs text-rose-500 hover:bg-rose-50 transition" title="ลบผู้เล่น">
-                  ลบ
-                </button>
-              ` : `<span class="text-[11px] text-slate-400">อยู่ในสนาม</span>`}
-            </td>
+            <td class="py-2.5 px-3 text-center text-slate-500 font-medium">${losses}</td>
+            <td class="py-2.5 px-3 text-center text-slate-400">${draws}</td>
+            <td class="py-2.5 px-4 text-center text-xs font-semibold text-slate-600">${total > 0 ? `${winRate}%` : '–'}</td>
           </tr>
         `;
       }).join('');
@@ -1196,151 +1475,78 @@
 
     function renderHistory() {
       const list = document.getElementById('historyList');
-      document.getElementById('historyCountBadge').textContent = state.history.length;
       document.getElementById('totalMatchesSummary').textContent = `ทั้งหมด ${state.history.length} เกม`;
 
       if (state.history.length === 0) {
-        list.innerHTML = `<div class="py-10 text-center text-slate-400 text-sm">ยังไม่มีประวัติเกมที่จบแล้ว</div>`;
+        list.innerHTML = `<div class="py-10 text-center text-slate-400 text-sm">ยังไม่มีประวัติการแข่งขันที่จบแล้ว</div>`;
         return;
       }
 
       list.innerHTML = state.history.map((h, idx) => {
-        const num = state.history.length - idx;
+        const matchNum = state.history.length - idx;
         const timeStr = new Date(h.finishedAt).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
-        const durStr = formatDuration(h.durationSec * 1000);
-
-        const renderTeamNames = (team) => team.map(p =>
-          `<span class="inline-flex items-center font-semibold text-slate-800">${escapeHtml(p.name)}</span>`
-        ).join(' <span class="text-slate-300">+</span> ');
+        const durStr = formatDuration((h.durationSec || 0) * 1000);
+        const tA = (h.teamA || []).map(x => escapeHtml(x.name)).join(' & ');
+        const tB = (h.teamB || []).map(x => escapeHtml(x.name)).join(' & ');
+        const scoreA = h.scoreA ?? 0;
+        const scoreB = h.scoreB ?? 0;
+        const aWin = h.winnerSide === 'A';
+        const bWin = h.winnerSide === 'B';
 
         return `
-          <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <span class="text-xs font-bold bg-slate-800 text-white px-2 py-0.5 rounded-md">#${num}</span>
-              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">คอร์ท ${h.courtId}</span>
-              <div class="flex items-center gap-2 flex-wrap">
-                ${renderTeamNames(h.teamA)}
-                <span class="text-xs font-bold ${typeof h.scoreA === 'number' ? 'bg-slate-200 text-slate-800 px-2 py-0.5 rounded-md font-mono' : 'text-slate-400 px-1'}">${typeof h.scoreA === 'number' ? `${h.scoreA} – ${h.scoreB}` : 'VS'}</span>
-                ${renderTeamNames(h.teamB)}
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-bold bg-slate-200 text-slate-700 px-2 py-1 rounded-lg">#${matchNum}</span>
+              <div class="text-xs text-slate-500">
+                <div class="font-semibold text-slate-700">คอร์ท ${h.courtId}</div>
+                <div>${timeStr} • ${durStr}</div>
               </div>
             </div>
-            <div class="text-xs text-slate-400 flex items-center gap-3 shrink-0">
-              <span>⏱ ${durStr}</span>
-              <span>🕒 ${timeStr} น.</span>
+            <div class="flex items-center gap-2 sm:gap-3 text-sm font-semibold flex-wrap">
+              <span class="px-2.5 py-1 rounded-lg ${aWin ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'text-slate-700'}">
+                ${aWin ? '🏆 ' : ''}${tA}
+              </span>
+              <span class="font-mono font-bold text-slate-800 bg-white px-2.5 py-0.5 rounded-lg border border-slate-200">${scoreA} – ${scoreB}</span>
+              <span class="px-2.5 py-1 rounded-lg ${bWin ? 'bg-blue-100 text-blue-800 border border-blue-200' : 'text-slate-700'}">
+                ${bWin ? '🏆 ' : ''}${tB}
+              </span>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function renderStats() {
-      const total = state.players.length;
-      const avail = state.players.filter(p => p.status === 'available').length;
-      const playing = state.players.filter(p => p.status === 'playing').length;
-      const resting = state.players.filter(p => p.status === 'resting').length;
-
-      document.getElementById('statTotal').textContent = total;
-      document.getElementById('statAvailable').textContent = avail;
-      document.getElementById('statPlaying').textContent = playing;
-      document.getElementById('statResting').textContent = resting;
-
-      if (total > 0) {
-        const counts = state.players.map(p => p.gamesPlayed);
-        const min = Math.min(...counts);
-        const max = Math.max(...counts);
-        document.getElementById('statSpread').textContent = `${min} – ${max}`;
-      } else {
-        document.getElementById('statSpread').textContent = '0 – 0';
-      }
-
-      document.getElementById('optAvoidRepeat').checked = state.settings.avoidRepeat;
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
-    }
-
     function renderAll() {
       renderStats();
       renderCourts();
       renderPlayers();
+      renderLeaderboard();
       renderHistory();
     }
 
     function tickTimers() {
-      // Update live match timers without full re-render
-      document.querySelectorAll('.court-timer').forEach(el => {
-        const startedAt = Number(el.getAttribute('data-started'));
-        if (startedAt) {
-          el.textContent = '⏱ ' + formatDuration(Date.now() - startedAt);
+      state.courts.forEach(court => {
+        if (!court.match) return;
+        const el = document.querySelector(`[data-court-timer="${court.id}"]`);
+        if (el) {
+          el.textContent = '⏱ ' + formatDuration(Date.now() - court.match.startedAt);
         }
       });
+
       if (activeScoreboardCourtId !== null) {
-        const court = state.courts.find(c => c.id === activeScoreboardCourtId);
-        if (court && court.match) {
-          document.getElementById('sbTimer').textContent = '⏱ ' + formatDuration(Date.now() - court.match.startedAt);
+        const sbCourt = state.courts.find(c => c.id === activeScoreboardCourtId);
+        if (sbCourt && sbCourt.match) {
+          document.getElementById('sbTimer').textContent = '⏱ ' + formatDuration(Date.now() - sbCourt.match.startedAt);
         }
       }
-    }
 
-    // =========================================================================
-    // Helper Functions
-    // =========================================================================
-    function getPlayerById(id) {
-      return state.players.find(p => p.id === id) || null;
-    }
-
-    function releaseCourtPlayers(match) {
-      if (!match) return;
-      [...(match.teamA || []), ...(match.teamB || [])].forEach(id => {
+      document.querySelectorAll('[data-wait-player]').forEach(el => {
+        const id = el.getAttribute('data-wait-player');
         const p = getPlayerById(id);
-        if (p && p.status === 'playing') {
-          p.status = 'available';
+        if (p && p.status === 'available') {
+          el.textContent = formatWaitTime(p.lastPlayedAt);
         }
       });
-    }
-
-    function effectiveGames(player) {
-      return (player.gamesPlayed || 0) + (player.virtualOffset || 0);
-    }
-
-    function getSortedQueue(playersList) {
-      return [...playersList].sort((a, b) => {
-        const diff = effectiveGames(a) - effectiveGames(b);
-        if (diff !== 0) return diff;
-        return (a.lastPlayedAt || 0) - (b.lastPlayedAt || 0);
-      });
-    }
-
-    function formatDuration(ms) {
-      const totalSec = Math.max(0, Math.floor(ms / 1000));
-      const min = Math.floor(totalSec / 60);
-      const sec = totalSec % 60;
-      return `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
-    }
-
-    function formatWaitTime(lastPlayedAt) {
-      if (!lastPlayedAt) return '–';
-      const sec = Math.max(0, Math.floor((Date.now() - lastPlayedAt) / 1000));
-      if (sec < 60) return 'เพิ่งว่าง';
-      const min = Math.floor(sec / 60);
-      return `${min} นาที`;
-    }
-
-    function showToast(msg, icon = '✅') {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastIcon').textContent = icon;
-      document.getElementById('toastMsg').textContent = msg;
-      toast.classList.remove('hidden', 'toast-enter');
-      void toast.offsetWidth; // trigger reflow for animation
-      toast.classList.add('toast-enter');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2800);
     }
 
     // =========================================================================
